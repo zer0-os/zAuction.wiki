@@ -123,3 +123,42 @@ During the sale of zNS domain, the network owners gets `X%` royalty of the origi
 # zAuction versions and history
 
 zAuction has gone through many iterations and upgrades while being in production.
+
+## Original zAuction (legacy)
+
+The first version of zAuction was deployed as a non-upgradeable smart contract.
+The requirement of new features being added required that a new, upgradeable, version of zAuction to be deployed.
+Additionally, all existing bids needed to be backward compatible.
+
+You may see references to a "legacy zAuction address" in things such as the zAuction SDK.
+This is a reference to the original, non upgradeable, zAuction smart contract.
+
+## zAuction V2
+
+zAuction v2 is considered the first version of the upgradeable zAuction deployed on mainnet.
+
+## zAuction v2.1
+
+zAuction v2.1 introduced the concept of different payment tokens (ERC20) for different domains, based on which network a domain belonged to.
+
+For example, the sale of the `wilder.cats.meow` domain would be in `WILD` tokens since it is in the `wilder` network.
+The sale of `sky.birds.caw` would be in `AIR` tokens since it is in the `sky` network.
+
+The owner of a network domain (`wilder`, `sky`) can choose which payment token sales would be in.
+If no token is set for a network, the sale would be in `ZERO` tokens.
+
+### Change of bid structure
+
+For security reasons the structure of a bid had to be changed to include the address of the ERC20 payment token a bid was for.
+This was done to prevent attacks which involved the network domain owner changing the bid token maliciously.
+
+You can see reference code of creating a bid in this structure [here](https://github.com/zer0-os/zAuction/blob/f1d080a385ed2f32e3a4d5e4ea36a6efe806c532/contracts/Zauction.sol#L570)
+
+Note that while this is zAuction v2.1, this was the v2 of the bid structure, thus the function is called createBidV2, and not createBidV2_1
+
+### Backwards Compatibility
+
+Since all previous zAuction bids still needed to be valid, the smart contract was upgraded to have two different "accept bid" methods. One for zAuction v2 bids, and one for zAuction v2.1+ bids.
+
+The zAuction SDK determines which method to call automatically.
+
