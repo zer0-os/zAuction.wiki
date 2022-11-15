@@ -162,3 +162,19 @@ Since all previous zAuction bids still needed to be valid, the smart contract wa
 
 The zAuction SDK determines which method to call automatically.
 
+# zAuction Architecture
+
+zAuction consists of three major components; the zAuction Smart Contract(s), the zAuction API, and the zAuction SDK.
+
+![image](https://user-images.githubusercontent.com/3459787/202009591-5a0ad252-dccc-44bf-8ae9-4dd86d2aa886.png)
+
+This documentation will only cover the smart contracts, and briefly cover the API.
+
+## zAuction Smart Contracts
+
+There are two zAuction smart contracts, the legacy contract and the current contract, as mentioned above.
+
+![image](https://user-images.githubusercontent.com/3459787/202010640-fedfc6e7-5fb9-4f18-8ab8-3b78d084bfe6.png)
+
+
+
