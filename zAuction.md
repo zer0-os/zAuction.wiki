@@ -176,5 +176,7 @@ There are two zAuction smart contracts, the legacy contract and the current cont
 
 ![image](https://user-images.githubusercontent.com/3459787/202010640-fedfc6e7-5fb9-4f18-8ab8-3b78d084bfe6.png)
 
+The SDK and API will route to the proper contract depending on if an old or new bid is being acted upon.
+
 
 
