@@ -191,7 +191,7 @@ There is no mechanism to remove invalid bids from the zAuction database.
 Bids can become invalid for a variety of reasons; they are accepted, they are cancelled on chain, the bidder revokes approval to zAuction, the bidder doesn't have enough tokens in their wallet.
 The database provides a list of bids, but not a list of valid bids.
 
-## Technical Debt - Deprecated logic
+## Technical Debt - Deprecated Fields
 
 There are fields in the bid structure, such as "minBid" which serve no purpose in the current version of zAuction.
 The code can be simplified by removing them entirely. 
