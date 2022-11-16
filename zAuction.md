@@ -178,5 +178,21 @@ There are two zAuction smart contracts, the legacy contract and the current cont
 
 The SDK and API will route to the proper contract depending on if an old or new bid is being acted upon.
 
+# Pitfalls and other considerations
 
+## Technical Debt - Backwards Compatibility
+
+The zAuction code base (contracts, API, SDK, Database schema) has become increasingly complex and has a fair amount of tech debt due to the requirement of backwards compatibility of original zAuction bids.
+It would be wise to fully deprecate all v1 and v2 bids at a certain point, and refactor the code to not support those bids.
+
+## Validity of bids
+
+There is no mechanism to remove invalid bids from the zAuction database.
+Bids can become invalid for a variety of reasons; they are accepted, they are cancelled on chain, the bidder revokes approval to zAuction, the bidder doesn't have enough tokens in their wallet.
+The database provides a list of bids, but not a list of valid bids.
+
+## Technical Debt - Deprecated logic
+
+There are fields in the bid structure, such as "minBid" which serve no purpose in the current version of zAuction.
+The code can be simplified by removing them entirely. 
 
